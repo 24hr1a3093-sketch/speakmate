@@ -1,0 +1,187 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpeakMate - English Learning</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef0ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.container {
+  width: 95%;
+  max-width: 650px;
+  height: 85vh;
+  background: white;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 5px 25px #0002;
+  overflow: hidden;
+}
+header {
+  background: #635bff;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+header h1 { margin: 0 0 8px; }
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+}
+.message {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  max-width: 85%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.bot { background: #eeeeff; }
+.user {
+  background: #635bff;
+  color: white;
+  margin-left: auto;
+}
+form {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid #ddd;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button {
+  background: #635bff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+}
+.topics {
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.topics button {
+  background: #eeeaff;
+  color: #4038c9;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<header>
+<h1>SpeakMate 💬</h1>
+<p>Your friendly English learning partner</p>
+</header>
+
+<div class="topics">
+<button type="button" onclick="topic('Daily conversation')">Conversation</button>
+<button type="button" onclick="topic('Grammar')">Grammar</button>
+<button type="button" onclick="topic('Vocabulary')">Vocabulary</button>
+<button type="button" onclick="topic('Interview practice')">Interview</button>
+</div>
+
+<div id="chat">
+<div class="message bot">
+Hello! Welcome to SpeakMate! 😊
+I am here to help you improve your English.
+Tell me something about yourself!
+</div>
+</div>
+
+<form id="chatForm">
+<input id="userInput" placeholder="Type your message..." autocomplete="off" required>
+<button type="submit">Send</button>
+</form>
+</div>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("userInput");
+
+function addMessage(text, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function getReply(message) {
+  const text = message.toLowerCase();
+
+  if (text.includes("hello") || text.includes("hi")) {
+    return "Hello! 😊 How are you today?";
+  }
+
+  if (text.includes("name")) {
+    return "Nice to meet you! My name is SpeakMate. What is your name?";
+  }
+
+  if (text.includes("grammar")) {
+    return "Grammar tip: Use 'am' with I. Example: I am a student.";
+  }
+
+  if (text.includes("vocabulary")) {
+    return "Today's word is CONFIDENT. Meaning: feeling sure about yourself. Example: I am confident.";
+  }
+
+  if (text.includes("thank")) {
+    return "You're welcome! Keep practising. You're doing great! ❤️";
+  }
+
+  if (text.includes("how are you")) {
+    return "I am doing great! Thank you. What did you learn today?";
+  }
+
+  if (text.includes("interview")) {
+    return "Let's practise! Question 1: Tell me about yourself.";
+  }
+
+  return "Good try! 😊 Keep practising. Can you explain that in one more sentence? I can help you improve your English.";
+}
+
+document.getElementById("chatForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const message = input.value.trim();
+
+  if (message === "") return;
+
+  addMessage(message, "user");
+  input.value = "";
+
+  setTimeout(function() {
+    addMessage(getReply(message), "bot");
+  }, 400);
+});
+
+function topic(name) {
+  addMessage(name, "user");
+  addMessage(getReply(name), "bot");
+}
+</script>
+
+</body>
+</html>
